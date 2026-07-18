@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Haven | Portfolio</title>
+    <style>
+        /* CSS: Styling the portfolio */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #fdf5e6; color: #4b3621; line-height: 1.6; }
+        
+        header { background: #4b3621; color: white; padding: 1rem; text-align: center; }
+        
+        .hero { padding: 50px 20px; text-align: center; background: #d2b48c; }
+        .hero button { padding: 10px 20px; background: #4b3621; color: white; border: none; cursor: pointer; margin-top: 10px; }
+        
+        .menu-controls { text-align: center; padding: 20px; }
+        .btn { padding: 8px 15px; margin: 5px; cursor: pointer; border: 1px solid #4b3621; background: transparent; }
+        .btn:hover { background: #4b3621; color: white; }
+
+        .menu-container { display: flex; flex-wrap: wrap; justify-content: center; padding: 20px; }
+        .card { background: white; margin: 10px; padding: 15px; width: 200px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header><h1>Coffee Haven Portfolio</h1></header>
+
+    <section class="hero">
+        <h2>Welcome to Our Craft</h2>
+        <p>Explore our curated selection of artisanal blends.</p>
+        <button onclick="alert('Order page coming soon!')">View Full Menu</button>
+    </section>
+
+    <div class="menu-controls">
+        <button class="btn" onclick="filterSelection('all')">Show All</button>
+        <button class="btn" onclick="filterSelection('hot')">Hot Coffee</button>
+        <button class="btn" onclick="filterSelection('cold')">Cold Brew</button>
+    </div>
+
+    <div class="menu-container">
+        <div class="card hot"><h3>Espresso</h3><p>Bold and intense.</p></div>
+        <div class="card hot"><h3>Latte</h3><p>Smooth and creamy.</p></div>
+        <div class="card cold"><h3>Iced Mocha</h3><p>Chilled chocolate bliss.</p></div>
+        <div class="card cold"><h3>Cold Brew</h3><p>Steeped for 24 hours.</p></div>
+    </div>
+
+    <script>
+        // JS: Adding interactivity to filter the menu
+        function filterSelection(c) {
+            var cards = document.getElementsByClassName("card");
+            for (var i = 0; i < cards.length; i++) {
+                cards[i].classList.remove("hidden");
+                if (c !== "all" && !cards[i].classList.contains(c)) {
+                    cards[i].classList.add("hidden");
+                }
+            }
+        }
+    </script>
+</body>
+</html>
